@@ -34,12 +34,25 @@ void heapify (int* arr, int N){
     }
 }
 
+void heapSort (int* arr, int N){
+    for (int i = 0; i < N; i++){
+        heapify(arr, N-i);
+        swap (arr, 0, N-i-1);
+    }
+}
 int main(){
     int A[] = {58, 22, 76, 11, 18, 54, 7, 9, 21, 8};
-    int n = sizeof(A) / sizeof(A[0]);
-    heapify (A, n);
+    int N = sizeof(A) / sizeof(A[0]);
 
-    for(int i=0; i<n; i++){
+    // heapify(A, N);
+    // for(int i=0; i<N; i++){
+    //     printf("%d  ", A[i]);
+    // }
+
+    printf("\n");
+
+    heapSort(A, N);
+    for(int i=0; i< N; i++){
         printf("%d  ", A[i]);
     }
 
