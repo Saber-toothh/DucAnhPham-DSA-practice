@@ -1,11 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
-#define N 11
 
 // gia su trong so giua cac dinh chi la cac so nguyen sau chu D
 
 typedef enum Province {
-    HN, BN, BG, UB, HP, HD, HY, PL, HB, ST, TN
+    HN, BN, BG, UB, HP, HD, HY, PL, HB, ST, TN,
+    N
 } Prov;
 
 void initStatic(int A[N][N]){
