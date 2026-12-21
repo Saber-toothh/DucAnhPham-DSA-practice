@@ -35,8 +35,9 @@ void heapify (int* arr, int N){
 }
 
 void heapSort (int* arr, int N){
+    heapify(arr, N);
     for (int i = 0; i < N; i++){
-        heapify(arr, N-i);
+        max_heap(arr, 0,N-i);
         swap (arr, 0, N-i-1);
     }
 }
