@@ -1,13 +1,13 @@
 #include <stdio.h>
 #include <stdbool.h>
-#define MAX 50
+#define QUEUE_MAX 50
 // push
 // pop
 // init
 // empty, size, front, back 
 typedef int Type;
 typedef struct {
-    Type info[MAX];
+    Type info[QUEUE_MAX];
     unsigned int first; //track where Queue starts -> O(1) when pop
     unsigned int size;
 } Queue;
@@ -17,15 +17,15 @@ void initQueue(Queue* q){
     q->size = 0;
 }
 
-bool isEmpty(Queue* q){
+bool isEmptyQueue (Queue* q){
     return q->size == 0;
 }
-bool isFull(Queue* q){
-    return q->size == MAX;
+bool isFullQueue(Queue* q){
+    return q->size == QUEUE_MAX;
 }
 void enqueue(Queue* q, Type value){
-    if( !isFull(q) ){
-        unsigned int rear = (q->first + q->size) % MAX;
+    if( !isFullQueue(q) ){
+        unsigned int rear = (q->first + q->size) % QUEUE_MAX;
         // % for circular queue purpose (reuse preceed space)
         q->info[rear] = value;
         q->size++;    
@@ -33,21 +33,21 @@ void enqueue(Queue* q, Type value){
         
 }
 void dequeue(Queue* q){
-    if (!isEmpty(q)){
-        q->first = (q->first + 1) % MAX;
+    if (!isEmptyQueue(q)){
+        q->first = (q->first + 1) % QUEUE_MAX;
         q->size--;
     }
 }
 Type front(Queue* q){
-    if (!isEmpty(q)){
+    if (!isEmptyQueue(q)){
     return q->info[q->first];
     }
     return -1;
 }
 
 Type back(Queue* q){
-    if (!isEmpty(q)){
-        unsigned int rear = (q->first + q->size -1) % MAX;
+    if (!isEmptyQueue(q)){
+        unsigned int rear = (q->first + q->size -1) % QUEUE_MAX;
         return q->info[rear];
     }
     return -1;

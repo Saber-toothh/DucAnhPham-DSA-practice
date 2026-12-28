@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-// #include "../_week09_Queue_/queue.c"
+#include "../_week09_Queue_/queue.c"
 #include "../_week08_Stack_/stack.c"
 
 // gia su trong so giua cac dinh chi la cac so nguyen sau chu D
@@ -66,29 +66,29 @@ void freeGraph(Node* graph[]){
     }
 }
 
-// void bfs (Node* graph[], Prov u){
-//     int visited[N] = {0};  // dung de danh dau dinh da duyet, = 1 neu da duyet
-//     Queue q; initQueue (&q);
+void bfs (Node* graph[], Prov u){
+    int visited[N] = {0};  // dung de danh dau dinh da duyet, = 1 neu da duyet
+    Queue q; initQueue (&q);
 
-//     printf ("%s\t", name[u]);
-//     visited[u] = 1;
-//     enqueue(&q, u);
+    printf ("%s\t", name[u]);
+    visited[u] = 1;
+    enqueue(&q, u);
 
-//     while (!isEmpty(&q))
-//     {
-//         Node* p = graph[front(&q)];
-//         while (p != NULL)
-//         {
-//             if(visited[p->v] == 0){
-//                 printf("%s\t", name[p->v]);
-//                 visited[p->v] = 1;
-//                 enqueue(&q, p->v);
-//             }
-//             p = p->next;
-//         }
-//         dequeue(&q);
-//     }
-// }
+    while (!isEmptyQueue(&q))
+    {
+        Node* p = graph[front(&q)];
+        while (p != NULL)
+        {
+            if(visited[p->v] == 0){
+                printf("%s\t", name[p->v]);
+                visited[p->v] = 1;
+                enqueue(&q, p->v);
+            }
+            p = p->next;
+        }
+        dequeue(&q);
+    }
+}
 
 void dfs (Node* graph[], Prov u){
     int visited[N] = {0};
@@ -98,7 +98,7 @@ void dfs (Node* graph[], Prov u){
     visited[u] = 1;
     push(&s, u);
 
-    while (!isEmpty(&s))
+    while (!isEmptyStack(&s))
     {
         Node* p = graph[top(&s)];
         while (p != NULL)
@@ -122,8 +122,8 @@ int main()
 {
     Node* graph[N] = {NULL};
     initDynamic(graph);
-    // printGraph(graph);
-    // bfs(graph, HN);
+    printGraph(graph); printf("\n");
+    bfs(graph, HN);
     printf("\n");
     dfs(graph, HN);
     freeGraph(graph);
