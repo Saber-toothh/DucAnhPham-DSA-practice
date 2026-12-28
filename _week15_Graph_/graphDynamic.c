@@ -1,13 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "../_week09_Queue_/queue.c"
 
 // gia su trong so giua cac dinh chi la cac so nguyen sau chu D
 
 typedef enum Province {
     HN, BN, BG, UB, HP, HD, HY, PL, HB, ST, TN,
-    N
+    N // so phan tu
 } Prov;
+char *name[N] = {"HN","BN","BG","UB","HP","HD","HY","PL","HB","ST","TN"};
 
 typedef struct Node{
     Prov v;
@@ -44,8 +46,7 @@ void initDynamic (Node* graph[]){
     addEdge(graph, HD, HP, 13);
 }
 
-void printGraph(Node *graph[]){
-    char *name[N] = {"HN","BN","BG","UB","HP","HD","HY","PL","HB","ST","TN"};
+void printGraph(Node* graph[]){
     for (int i=0; i<N; i++){
         printf("%s:", name[i]);
         for (Node *p = graph[i]; p != NULL; p = p->next)
@@ -54,7 +55,7 @@ void printGraph(Node *graph[]){
     }
 }
 
-void freeGraph(Node *graph[]){
+void freeGraph(Node* graph[]){
     for (int i=0; i<N; i++){
         while (graph[i] != NULL){
             Node *p = graph[i];
@@ -64,11 +65,36 @@ void freeGraph(Node *graph[]){
     }
 }
 
+void bfs (Node* graph[], Prov u){
+    int visited[N] = {0};  // dung de danh dau dinh da duyet, = 1 neu da duyet
+    Queue q; initQueue (&q);
+
+    printf ("%s\t", name[u]);
+    visited[u] = 1;
+    enqueue(&q, u);
+
+    while (!isEmpty(&q))
+    {
+        Node* p = graph[front(&q)];
+        while (p != NULL)
+        {
+            if(visited[p->v] == 0){
+                printf("%s\t", name[p->v]);
+                visited[p->v] = 1;
+                enqueue(&q, p->v);
+            }
+            p = p->next;
+        }
+        dequeue(&q);
+    }
+}
+
 int main()
 {
     Node* graph[N] = {NULL};
     initDynamic(graph);
-    printGraph(graph);
+    // printGraph(graph);
+    bfs(graph, HN);
     freeGraph(graph);
     return 0;
 }
