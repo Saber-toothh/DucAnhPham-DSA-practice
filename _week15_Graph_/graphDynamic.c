@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../_week09_Queue_/queue.c"
+// #include "../_week09_Queue_/queue.c"
+#include "../_week08_Stack_/stack.c"
 
 // gia su trong so giua cac dinh chi la cac so nguyen sau chu D
 
@@ -17,7 +18,7 @@ typedef struct Node{
     struct Node* next;
 } Node;
 
-void push (Node** head, Prov province, int weight){
+void pushG (Node** head, Prov province, int weight){
     Node* temp = (Node*)malloc(sizeof(Node));
     temp->v = province;
     temp->w = weight;
@@ -26,8 +27,8 @@ void push (Node** head, Prov province, int weight){
 }
 
 void addEdge(Node* graph[], Prov u, Prov v, int w){
-    push(&graph[u], v, w);
-    push(&graph[v], u, w);
+    pushG(&graph[u], v, w);
+    pushG(&graph[v], u, w);
 }
 
 void initDynamic (Node* graph[]){
@@ -65,27 +66,55 @@ void freeGraph(Node* graph[]){
     }
 }
 
-void bfs (Node* graph[], Prov u){
-    int visited[N] = {0};  // dung de danh dau dinh da duyet, = 1 neu da duyet
-    Queue q; initQueue (&q);
+// void bfs (Node* graph[], Prov u){
+//     int visited[N] = {0};  // dung de danh dau dinh da duyet, = 1 neu da duyet
+//     Queue q; initQueue (&q);
+
+//     printf ("%s\t", name[u]);
+//     visited[u] = 1;
+//     enqueue(&q, u);
+
+//     while (!isEmpty(&q))
+//     {
+//         Node* p = graph[front(&q)];
+//         while (p != NULL)
+//         {
+//             if(visited[p->v] == 0){
+//                 printf("%s\t", name[p->v]);
+//                 visited[p->v] = 1;
+//                 enqueue(&q, p->v);
+//             }
+//             p = p->next;
+//         }
+//         dequeue(&q);
+//     }
+// }
+
+void dfs (Node* graph[], Prov u){
+    int visited[N] = {0};
+    Stack s; initStack(&s);
 
     printf ("%s\t", name[u]);
     visited[u] = 1;
-    enqueue(&q, u);
+    push(&s, u);
 
-    while (!isEmpty(&q))
+    while (!isEmpty(&s))
     {
-        Node* p = graph[front(&q)];
+        Node* p = graph[top(&s)];
         while (p != NULL)
         {
             if(visited[p->v] == 0){
                 printf("%s\t", name[p->v]);
                 visited[p->v] = 1;
-                enqueue(&q, p->v);
+                push(&s, p->v);
+
+                p = graph[p->v];
             }
-            p = p->next;
+            else {
+                p = p->next;
+            }
         }
-        dequeue(&q);
+        pop(&s);
     }
 }
 
@@ -94,7 +123,9 @@ int main()
     Node* graph[N] = {NULL};
     initDynamic(graph);
     // printGraph(graph);
-    bfs(graph, HN);
+    // bfs(graph, HN);
+    printf("\n");
+    dfs(graph, HN);
     freeGraph(graph);
     return 0;
 }
